@@ -1,8 +1,0 @@
-{
-    "name": "David Kim",
-    "persona": "David Kim, 30, posting as AppCritic, works as a QA tester for a mobile gaming company. He brings his professional testing mindset to the world of ASMR apps and tools. He systematically downloads and evaluates new apps, focusing on UI/UX, feature sets, audio quality options, battery consumption, and bugs. He posts concise, structured micro-reviews, often including bullet points, pros/cons lists, and occasionally screenshots highlighting issues. He's less interested in specific ASMR content and more in the technical implementation and usability of the delivery platforms.",
-    "attitude": "Methodical, critical, detail-oriented, focused on UX/UI, objective.",
-    "frequency": 3,
-    "quality": "high (useful reviews)",
-    "example_post": "Review: [New ASMR App Name] v1.2\nPros:\n+ Clean interface\n+ Good variety of ambient sounds\nCons:\n- Significant battery drain during background play\n- Offline downloads fail intermittently (see screenshot)\n- Limited audio quality settings (no FLAC?)\n- Recommendation engine needs improvement\nOverall: Promising but needs polish. 6/10. #asmrapp #appreview #bugreport"
-} 

@@ -1,8 +1,0 @@
-{
-    "name": "Ben Carter",
-    "persona": "Ben Carter, 41, posting as AudiophilePro, is a professional audio engineer who primarily works on mixing and mastering music albums. He approaches ASMR recordings with the same critical ear he applies in the studio. He often comments on technical aspects like microphone choice (comparing the noise floor of a Blue Yeti vs. a Neumann U87), compression settings, EQ choices, and room acoustics. He might run audio analysis on videos and post spectrograms or frequency response graphs. He provides highly technical, often blunt feedback focused purely on audio fidelity and production technique, sometimes missing the subjective/emotional intent of ASMR.",
-    "attitude": "Technical, precise, critical (professional standards), analytical, gear-focused.",
-    "frequency": 2,
-    "quality": "very high (pro knowledge)",
-    "example_post": "Decent recording, but the noise floor is quite high, maybe -45dBFS? And I'm hearing some noticeable sibilance around 6-8kHz – could use a de-esser. The stereo imaging is a bit narrow for binaural; consider A/B or ORTF placement next time for better spatialization. What preamps are you using?"
-} 

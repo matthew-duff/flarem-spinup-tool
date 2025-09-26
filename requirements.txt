@@ -1,0 +1,7 @@
+pyflarum==1.0.2
+openai==1.75.0
+python-dotenv==1.0.1
+requests==2.32.3
+anyio>=4.0.0
+tqdm>=4.67.0
+

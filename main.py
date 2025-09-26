@@ -2,12 +2,15 @@ import time
 import random
 
 from pyflarum import FlarumUser
-from actions import post_discussion, select_post, like_post, post_comment, get_session
+from actions import post_discussion, select_post, like_post, post_comment, get_session, select_discussion
 from personas import PersonaManager
 from prompts import get_prompt
 from gen_ai import generate_post, generate_heading
 
 users = []
+
+
+
 
 def get_creds():
     with open("users.csv", "r") as f:
@@ -18,13 +21,10 @@ def get_creds():
 
 
 
-def wait_random(min=1, max=5000):
+def wait_random(min=1, max=3000):
     wait = random.randint(min, max)
     print(f"Waiting {wait} seconds")
-    # time.sleep(wait)
-    # input("Press Enter to continue...")
-
-
+    time.sleep(wait)
 
 if __name__ == "__main__":
     users = get_creds()
@@ -46,25 +46,25 @@ if __name__ == "__main__":
             # Get a random user
             # Decide which action to take
             # Post a discussio
-            if random.random() < 0.1:
+            if random.random() < 0.5:
                 # Post a like
                 print("Posting a like")
                 post = select_post(user)
-                like_post(user, post.url)
+                like_post(user, post)
                 
-            elif random.random() < 0.99:
+            elif random.random() < 0.8:
                 # Post a comment
                 print("Posting a comment")
                 post = select_post(user)
-                prompt = get_prompt(persona, context=post.data)
-                comment = generate_post(prompt)
+                prompt = get_prompt(persona, context=post.contentHtml)
+                comment = generate_post(prompt, max_tokens=100)
                 post_comment(user, post, comment)
                 
             else:
                 # Post a discussion
                 print("Posting a discussion")
                 prompt = get_prompt(persona)
-                post = generate_post(prompt)
+                post = generate_post(prompt, max_tokens=1000)
                 heading = generate_heading(post)
 
                 post_discussion(user, heading, post)

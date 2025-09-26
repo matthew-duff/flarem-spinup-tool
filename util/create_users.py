@@ -2,9 +2,15 @@ import requests
 import json
 import os
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # API endpoint URL
-url = "https://community.tingly.cloud/api/users"
+base_url = os.getenv("FLARUM_BASE_URL")
+if not base_url:
+    raise RuntimeError("FLARUM_BASE_URL is not set. Please create a .env with FLARUM_BASE_URL=https://your-flarum.example and credentials.")
+url = f"{base_url.rstrip('/')}/api/users"
 
 
 
@@ -28,21 +34,21 @@ def add_user_login(username, password):
         f.write(f"{username},{password}\n")
 
 
-# Common password for all users
-password = "Milli3B0bbyB1@ck"
+# Common password for all users (override via .env if desired)
+password = os.getenv("DEFAULT_USER_PASSWORD", "ChangeThisPassword!")
 
-# Set headers
+# Set headers (you should supply valid CSRF token and session cookie via .env or your runtime)
 headers = {
     "Content-Type": "application/json",
-    "X-CSRF-Token": "sskFW3FPgTUqkgwIsgHFwovEePwMNUATDtSzIRha",
+    "X-CSRF-Token": os.getenv("FLARUM_CSRF_TOKEN", ""),
     "Accept": "*/*",
-    "Referer": "https://community.tingly.cloud/admin",
-    "Origin": "https://community.tingly.cloud",
+    "Referer": f"{base_url}/admin",
+    "Origin": base_url,
     "Sec-Fetch-Dest": "empty",
     "Sec-Fetch-Mode": "cors",
     "Sec-Fetch-Site": "same-origin",
-    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15",
-    "Cookie": "flarum_session=7jlZGdVofXrZGxS8UTMuXWkGstdQtzOR8x5AkQgq"
+    "User-Agent": os.getenv("USER_AGENT", "Mozilla/5.0"),
+    "Cookie": os.getenv("FLARUM_COOKIE", "")
 }
 
 # Get the directory path where this script is located
@@ -60,7 +66,7 @@ print(f"Scanning directory: {personalities_dir}")
 # Iterate through all JSON files in the personalities directory
 for json_file in personalities_dir.glob("*.json"):
     username = json_file.stem
-    email = f"{username}@mduff.com.au"
+    email = f"{username}@example.com"
     
     print(f"\nAttempting to create user: {username} ({email})...")
 
